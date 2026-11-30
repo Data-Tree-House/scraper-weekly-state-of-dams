@@ -24,4 +24,7 @@ jobs:
         env:
           DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
         run: |
-          curl -fsS --max-time 60 -X POST "$DOKPLOY_WEBHOOK_URL"
+          curl -fsS --max-time 60 -X POST "$DOKPLOY_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "X-GitHub-Event: push" \
+            -d "{\"ref\": \"refs/heads/${{ github.ref_name }}\", \"head_commit\": {\"id\": \"${{ github.sha }}\", \"message\": \"Deploy from GitHub Actions\"}}"
