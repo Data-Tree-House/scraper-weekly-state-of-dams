@@ -1,0 +1,1 @@
+0 6 * * MON cd /app && scraper -v hello "Johan"
