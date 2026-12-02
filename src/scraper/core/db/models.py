@@ -19,6 +19,7 @@ class Dam(Base):
         Unicode(100),
         nullable=False,
         index=True,
+        unique=True,
         comment="Name of the dam",
     )
 

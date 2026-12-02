@@ -13,3 +13,6 @@ wheels/
 # dbs
 *.db
 .coverage
+tests/temp/*
+
+!.gitkeep
