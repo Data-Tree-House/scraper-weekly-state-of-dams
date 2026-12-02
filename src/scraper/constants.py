@@ -31,7 +31,7 @@ class Constants(BaseSettings):
 
     # =============== // Database Configurations // ===============
     # dialect[+driver]://user:password@host/dbname[?key=value..]
-    # e.g. engine = create_engine("postgresql+psycopg2://scott:tiger@localhost/test")
+    # e.g. engine = create_engine("postgresql+psycopg://user:password@localhost:5432/mydb")
     db_connection_string: str = Field(default="")
     db_echo: bool = False
 

@@ -12,3 +12,4 @@ wheels/
 
 # dbs
 *.db
+.coverage
