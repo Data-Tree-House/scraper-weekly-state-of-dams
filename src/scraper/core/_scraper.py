@@ -18,6 +18,10 @@ REPORT_DATE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+NUMBER_PATTERN = re.compile(
+    r"(?:(?P<stale>#)\s*)?(?P<number>[+-]?\d+\s*(?:\.\s*\d+)?$)",
+)
+
 
 def _url_from_province(province: m.Province) -> str:
     region_code = m.region_mapping[province]
@@ -63,7 +67,7 @@ def table_to_dicts(table) -> list[dict]:
     rows_as_dicts = []
     for tr in table.find_all("tr"):
         cells = [td.get_text(strip=True) for td in tr.find_all("td")]
-        if cells:  # Skips the header row if it only contains <th> tags
+        if len(cells) == len(headers):  # Skips the header row if it only contains <th> tags
             rows_as_dicts.append(dict(zip(headers, cells, strict=True)))
     return rows_as_dicts
 
@@ -74,6 +78,21 @@ def _report_row(
     if (table := soup.find("table", attrs={"id": "ContentPlaceHolder1_tw"})) is None:
         return None
     yield from table_to_dicts(table)
+
+
+def _number_from_row(row: dict[str, str], key: str) -> tuple[float | None, bool]:
+    value = None
+
+    if not (_value := row.get(key)):
+        return None, False
+
+    if not (match := NUMBER_PATTERN.match(_value.strip())):
+        return None, False
+
+    with suppress(Exception):
+        value = float(re.sub(r"\s+", "", match["number"]))
+
+    return value, bool(match["stale"])
 
 
 def dam_reports(
@@ -96,21 +115,19 @@ def dam_reports(
             logger.error(f"Missing dam name in report row: {report_row}")
             continue
 
-        level = None
-        if (_level := report_row.get("This Week")) is None:
+        level, is_stale = _number_from_row(report_row, "This Week")
+        if level is None:
             logger.error(f"Missing level in report row: {report_row}")
             continue
 
-        fsc = None
-        if _fsc := report_row.get("FSC"):
-            with suppress(Exception):
-                fsc = float(_fsc)
+        fsc, _ = _number_from_row(report_row, "FSC")
 
         yield DamReport(
-            dam=dam_name,
+            dam=dam_name.strip(),
             river=report_row.get("River"),
             fsc=fsc,
-            level=report_row.get("This Week", ""),
+            level=level,
+            is_stale=is_stale,
             reported_at=report_date,
         )
 

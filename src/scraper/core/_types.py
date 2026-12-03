@@ -8,4 +8,5 @@ class DamReport:
     river: str | None
     fsc: float | None
     level: float
+    is_stale: bool
     reported_at: date
