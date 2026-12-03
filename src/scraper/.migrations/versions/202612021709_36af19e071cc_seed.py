@@ -1,8 +1,8 @@
-"""seed dams
+"""seed
 
-Revision ID: df7315ced495
-Revises: cc7b77128e7a
-Create Date: 2026-12-02 13:19:36.903244
+Revision ID: 36af19e071cc
+Revises: 2805df2411fb
+Create Date: 2026-12-02 17:09:41.342179
 
 """
 
@@ -14,8 +14,8 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision: str = "df7315ced495"
-down_revision: str | Sequence[str] | None = "cc7b77128e7a"
+revision: str = "36af19e071cc"
+down_revision: str | Sequence[str] | None = "2805df2411fb"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

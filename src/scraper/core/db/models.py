@@ -1,11 +1,37 @@
 from datetime import date, datetime
+from enum import StrEnum
 
-from sqlalchemy import Date, DateTime, ForeignKey, Numeric, String, Unicode, func
+from sqlalchemy import Boolean, Date, DateTime, Enum, ForeignKey, Numeric, Unicode, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
     pass
+
+
+class Province(StrEnum):
+    WESTERN_CAPE = "Western Cape"
+    EASTERN_CAPE = "Eastern Cape"
+    NORTHERN_CAPE = "Northern Cape"
+    FREE_STATE = "Free State"
+    KWAZULU_NATAL = "KwaZulu-Natal"
+    NORTH_WEST = "North-West"
+    GAUTENG = "Gauteng"
+    MPUMALANGA = "Mpumalanga"
+    LIMPOPO = "Limpopo"
+
+
+region_mapping: dict[Province, str] = {
+    Province.LIMPOPO: "LP",
+    Province.MPUMALANGA: "M",
+    Province.GAUTENG: "G",
+    Province.NORTH_WEST: "NW",
+    Province.FREE_STATE: "FS",
+    Province.KWAZULU_NATAL: "KN",
+    Province.EASTERN_CAPE: "EC",
+    Province.NORTHERN_CAPE: "NC",
+    Province.WESTERN_CAPE: "WC",
+}
 
 
 class Dam(Base):
@@ -23,8 +49,8 @@ class Dam(Base):
         comment="Name of the dam",
     )
 
-    province: Mapped[str] = mapped_column(
-        String(50),
+    province: Mapped[Province] = mapped_column(
+        Enum(Province),
         comment="The province in which the dam is located",
     )
 
@@ -34,15 +60,15 @@ class Dam(Base):
         comment="The river that supplies the dam",
     )
 
-    latitude: Mapped[float] = mapped_column(
+    latitude: Mapped[float | None] = mapped_column(
         Numeric(9, 6, asdecimal=False),
-        nullable=False,
+        nullable=True,
         comment="An estimate lat of the dam",
     )
 
-    longitude: Mapped[float] = mapped_column(
+    longitude: Mapped[float | None] = mapped_column(
         Numeric(9, 6, asdecimal=False),
-        nullable=False,
+        nullable=True,
         comment="An estimate long of the dam",
     )
 
@@ -78,6 +104,12 @@ class Report(Base):
         DateTime(timezone=True),
         server_default=func.now(),
         comment="When the report was synced to the database",
+    )
+
+    is_outdated: Mapped[bool] = mapped_column(
+        Boolean,
+        comment="Whether the data is outdated and only the latest available is recorded",
+        default=False,
     )
 
     level: Mapped[float] = mapped_column(

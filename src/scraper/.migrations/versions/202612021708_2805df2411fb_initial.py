@@ -1,8 +1,8 @@
 """initial
 
-Revision ID: cc7b77128e7a
+Revision ID: 2805df2411fb
 Revises:
-Create Date: 2026-12-02 13:16:07.474891
+Create Date: 2026-12-02 17:08:58.820969
 
 """
 
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision: str = "cc7b77128e7a"
+revision: str = "2805df2411fb"
 down_revision: str | Sequence[str] | None = None
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
@@ -25,18 +25,34 @@ def upgrade() -> None:
         "dam",
         sa.Column("id", sa.Integer(), nullable=False),
         sa.Column("name", sa.Unicode(length=100), nullable=False, comment="Name of the dam"),
-        sa.Column("province", sa.String(length=50), nullable=False, comment="The province in which the dam is located"),
+        sa.Column(
+            "province",
+            sa.Enum(
+                "WESTERN_CAPE",
+                "EASTERN_CAPE",
+                "NORTHERN_CAPE",
+                "FREE_STATE",
+                "KWAZULU_NATAL",
+                "NORTH_WEST",
+                "GAUTENG",
+                "MPUMALANGA",
+                "LIMPOPO",
+                name="province",
+            ),
+            nullable=False,
+            comment="The province in which the dam is located",
+        ),
         sa.Column("river", sa.Unicode(length=255), nullable=True, comment="The river that supplies the dam"),
         sa.Column(
             "latitude",
             sa.Numeric(precision=9, scale=6, asdecimal=False),
-            nullable=False,
+            nullable=True,
             comment="An estimate lat of the dam",
         ),
         sa.Column(
             "longitude",
             sa.Numeric(precision=9, scale=6, asdecimal=False),
-            nullable=False,
+            nullable=True,
             comment="An estimate long of the dam",
         ),
         sa.Column(

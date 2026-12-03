@@ -35,6 +35,10 @@ class Constants(BaseSettings):
     db_connection_string: str = Field(default="")
     db_echo: bool = False
 
+    # =============== // PROJECT SETTINGS // ===============
+
+    web_url: str = "https://www.dws.gov.za/hydrology/Weekly/ProvinceWeek.aspx"
+
     # =============== // DIRECTORIES AND PATHS // ===============
 
     root_dir: Path = SRC_DIR

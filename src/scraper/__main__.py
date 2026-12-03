@@ -5,6 +5,7 @@ import typer
 from loguru import logger
 
 from scraper.constants import c
+from scraper.core import scrape_dam_data
 
 app = typer.Typer(
     name=c.name,
@@ -46,9 +47,9 @@ def main(
 
 
 @app.command()
-def hello(ctx: typer.Context, name: str):
-    logger.debug(f"hello called with {name=} {c.db_connection_string=}")
-    print(f"Hello {name}")
+def scrape(ctx: typer.Context):
+    logger.info("Starting scrape of dam data")
+    scrape_dam_data()
 
 
 def run():
