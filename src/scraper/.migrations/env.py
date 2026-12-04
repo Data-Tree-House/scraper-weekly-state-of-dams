@@ -20,7 +20,8 @@ config = context.config
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
-if config.config_file_name is not None:
+# Can be disabled by callers (e.g. tests) via config.attributes["configure_logger"] = False
+if config.config_file_name is not None and config.attributes.get("configure_logger", True):
     fileConfig(config.config_file_name)
 
 # add your model's MetaData object here
@@ -34,7 +35,8 @@ target_metadata = Base.metadata
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 
-if c.db_connection_string:
+# Can be skipped by callers (e.g. tests) via config.attributes["override_url"] = False
+if c.db_connection_string and config.attributes.get("override_url", True):
     config.set_main_option("sqlalchemy.url", c.db_connection_string)
 
 

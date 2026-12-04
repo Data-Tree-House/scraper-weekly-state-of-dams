@@ -1,8 +1,9 @@
 from functools import lru_cache
 
-from scraper.constants import c
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
+
+from scraper.constants import c
 
 
 @lru_cache(maxsize=1)

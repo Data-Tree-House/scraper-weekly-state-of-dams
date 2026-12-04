@@ -4,8 +4,9 @@ from pathlib import Path
 import pytest
 import requests
 from bs4 import BeautifulSoup
+from dirty_equals import IsDate, IsPositive, IsStr
 
-from scraper.core._scraper import _number_from_row, _report_date, _report_row, dam_reports
+from scraper.core._scraper import _report_date, _report_row, dam_reports, number_from_row
 from scraper.core.db import m
 
 
@@ -38,7 +39,6 @@ def test_report_row(complete_report):
     rows = list(_report_row(complete_report))
 
     row = rows[0]
-    assert row is not None
     assert "Dam" in row
     assert "River" in row
     assert "FSC" in row
@@ -47,7 +47,16 @@ def test_report_row(complete_report):
 
 def test_dam_reports_integration():
     session = requests.Session()
-    list(dam_reports(session, m.Province.WESTERN_CAPE))
+
+    dams = list(dam_reports(session, m.Province.WESTERN_CAPE))
+
+    assert dams
+    one_dam = dams[0]
+    assert one_dam.dam == IsStr()
+    assert one_dam.river == IsStr()
+    assert one_dam.fsc == IsPositive()
+    assert one_dam.level == IsPositive()
+    assert one_dam.reported_on == IsDate()
 
 
 @pytest.mark.parametrize(
@@ -114,7 +123,7 @@ def test_number_from_row(
     expected_value: float | None,
     expected_is_stale: bool,
 ):
-    value, is_stale = _number_from_row(input_data, "This Week")
+    value, is_outdated = number_from_row(input_data, "This Week")
 
     assert value == expected_value
-    assert is_stale == expected_is_stale
+    assert is_outdated == expected_is_stale

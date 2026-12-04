@@ -119,5 +119,5 @@ class Report(Base):
     )
 
     dam: Mapped[Dam] = relationship(
-        back_populates="report",
+        back_populates="reports",
     )

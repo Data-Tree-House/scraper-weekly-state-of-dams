@@ -13,6 +13,8 @@ from pathlib import Path
 import sqlalchemy as sa
 from alembic import op
 
+from scraper.core.db.models import Province
+
 # revision identifiers, used by Alembic.
 revision: str = "36af19e071cc"
 down_revision: str | Sequence[str] | None = "2805df2411fb"
@@ -39,7 +41,8 @@ def _rows():
         for r in reader:
             yield {
                 "name": r["name"].strip(),
-                "province": r["province"].strip(),
+                # DB enum stores member names (WESTERN_CAPE), not display values (Western Cape)
+                "province": Province(r["province"].strip()).name,
                 "river": r["river"].strip() or None,
                 "latitude": float(r["latitude"]),
                 "longitude": float(r["longitude"]),
