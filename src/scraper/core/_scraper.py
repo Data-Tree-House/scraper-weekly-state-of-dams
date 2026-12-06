@@ -41,12 +41,34 @@ def _get_soup(
     )
 
 
+def find_soup(
+    soup: BeautifulSoup,
+    name: str,
+    candidates: list[dict],
+):
+    element = None
+    for attr_dict in candidates:
+        element = soup.find(name, attrs=attr_dict)
+        if element:
+            break
+    return element
+
+
 def _report_date(
     soup: BeautifulSoup,
 ) -> date | None:
     logger.debug("Fetching report Date")
 
-    if (header_data := soup.find("table", attrs={"id": "ContentPlaceHolder1_twh"})) is None:
+    if (
+        header_data := find_soup(
+            soup,
+            "table",
+            [
+                {"id": "ctl00_ContentPlaceHolder1_twh"},
+                {"id": "ContentPlaceHolder1_twh"},
+            ],
+        )
+    ) is None:
         return None
 
     if report_match := REPORT_DATE_PATTERN.search(header_data.text.strip()):
@@ -61,7 +83,16 @@ def _report_date(
 def _report_row(
     soup: BeautifulSoup,
 ) -> Generator[dict]:
-    if (table := soup.find("table", attrs={"id": "ContentPlaceHolder1_tw"})) is None:
+    if (
+        table := find_soup(
+            soup,
+            "table",
+            [
+                {"id": "ctl00_ContentPlaceHolder1_tw"},
+                {"id": "ContentPlaceHolder1_tw"},
+            ],
+        )
+    ) is None:
         logger.warning("Could not find table")
         return None
     yield from table_to_dicts(table)
