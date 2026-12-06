@@ -24,10 +24,24 @@ depends_on: str | Sequence[str] | None = None
 
 CSV_PATH = Path(__file__).parent.parent / "data" / f"dam-seed-{revision}.csv"
 
+province_enum = sa.Enum(
+    "WESTERN_CAPE",
+    "EASTERN_CAPE",
+    "NORTHERN_CAPE",
+    "FREE_STATE",
+    "KWAZULU_NATAL",
+    "NORTH_WEST",
+    "GAUTENG",
+    "MPUMALANGA",
+    "LIMPOPO",
+    name="province",
+    create_type=False,  # type already created by the initial migration
+)
+
 dam = sa.table(
     "dam",
     sa.column("name", sa.Unicode(100)),
-    sa.column("province", sa.String(50)),
+    sa.column("province", province_enum),
     sa.column("river", sa.Unicode(255)),
     sa.column("latitude", sa.Numeric(9, 6, asdecimal=False)),
     sa.column("longitude", sa.Numeric(9, 6, asdecimal=False)),
