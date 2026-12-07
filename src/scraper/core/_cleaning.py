@@ -1,6 +1,8 @@
 import re
 from contextlib import suppress
 
+from bs4 import BeautifulSoup
+
 NUMBER_PATTERN = re.compile(
     r"(?:(?P<stale>#)\s*)?(?P<number>[+-]?\d+\s*(?:\.\s*\d+)?$)",
 )
@@ -30,3 +32,16 @@ def table_to_dicts(table) -> list[dict]:
         if len(cells) == len(headers):  # Skips the header row if it only contains <th> tags
             rows_as_dicts.append(dict(zip(headers, cells, strict=True)))
     return rows_as_dicts
+
+
+def find_soup(
+    soup: BeautifulSoup,
+    name: str,
+    candidates: list[dict],
+):
+    element = None
+    for attr_dict in candidates:
+        element = soup.find(name, attrs=attr_dict)
+        if element:
+            break
+    return element

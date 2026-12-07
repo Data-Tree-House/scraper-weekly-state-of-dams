@@ -8,7 +8,7 @@ from loguru import logger
 
 from scraper.constants import c
 
-from ._cleaning import number_from_row, table_to_dicts
+from ._cleaning import find_soup, number_from_row, table_to_dicts
 from ._session import retry_session
 from ._types import DamReport
 from .db import crud, m
@@ -39,19 +39,6 @@ def _get_soup(
         response.text,
         "html.parser",
     )
-
-
-def find_soup(
-    soup: BeautifulSoup,
-    name: str,
-    candidates: list[dict],
-):
-    element = None
-    for attr_dict in candidates:
-        element = soup.find(name, attrs=attr_dict)
-        if element:
-            break
-    return element
 
 
 def _report_date(
