@@ -5,7 +5,7 @@ import typer
 from loguru import logger
 
 from scraper.constants import c
-from scraper.core import scrape_dam_data
+from scraper.core import scrape_dam_data, seed_big_6
 
 app = typer.Typer(
     name=c.name,
@@ -50,6 +50,12 @@ def main(
 def scrape(ctx: typer.Context):
     logger.info("Starting scrape of dam data")
     scrape_dam_data()
+
+
+@app.command("cpt-big-6-seed")
+def cpt_big_6_seed(ctx: typer.Context):
+    logger.info("Starting big 6 seeding from 2000 data")
+    seed_big_6()
 
 
 def run():
