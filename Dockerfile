@@ -18,6 +18,8 @@ RUN uv sync --frozen --no-dev
 
 FROM python:3.14-slim AS runtime
 
+LABEL logs.app="state-of-dams"
+
 WORKDIR /app
 
 ARG SUPERCRONIC_VERSION=v0.2.29
@@ -41,4 +43,4 @@ RUN useradd -m -u 1000 appuser && \
 
 USER appuser
 
-CMD ["supercronic", "/app/config/crontab"]
+CMD ["supercronic", "-json", "-passthrough-logs", "/app/config/crontab"]

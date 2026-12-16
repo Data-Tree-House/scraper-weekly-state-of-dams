@@ -5,7 +5,7 @@ import typer
 from loguru import logger
 
 from scraper.constants import c
-from scraper.core import scrape_dws_dam_data, seed_big_6, scrape_cpt_dam_data
+from scraper.core import scrape_cpt_dam_data, scrape_dws_dam_data, seed_big_6
 
 app = typer.Typer(
     name=c.name,
@@ -42,7 +42,7 @@ def main(
     ),
 ):
     logger.remove()
-    logger.add(sys.stderr, level="DEBUG" if verbose else "INFO")
+    logger.add(sys.stderr, level="DEBUG" if verbose else "INFO", serialize=True)
     ctx.obj = AppContext(verbose=verbose)
 
 
