@@ -5,7 +5,7 @@ import typer
 from loguru import logger
 
 from scraper.constants import c
-from scraper.core import scrape_dam_data, seed_big_6
+from scraper.core import scrape_dws_dam_data, seed_big_6, scrape_cpt_dam_data
 
 app = typer.Typer(
     name=c.name,
@@ -46,10 +46,16 @@ def main(
     ctx.obj = AppContext(verbose=verbose)
 
 
-@app.command()
-def scrape(ctx: typer.Context):
+@app.command("scrape-dws")
+def scrape_dws(ctx: typer.Context):
     logger.info("Starting scrape of dam data")
-    scrape_dam_data()
+    scrape_dws_dam_data()
+
+
+@app.command("scrape-cpt")
+def scrape_cpt(ctx: typer.Context):
+    logger.info("Starting scrape of dam data")
+    scrape_cpt_dam_data()
 
 
 @app.command("cpt-big-6-seed")

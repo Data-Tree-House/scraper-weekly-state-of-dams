@@ -37,7 +37,8 @@ class Constants(BaseSettings):
 
     # =============== // PROJECT SETTINGS // ===============
 
-    web_url: str = "https://www.dws.gov.za/hydrology/Weekly/ProvinceWeek.aspx"
+    dws_web_url: str = "https://www.dws.gov.za/hydrology/Weekly/ProvinceWeek.aspx"
+    cpt_web_url: str = "https://www.capetown.gov.za/family-and-home/residential-utility-services/residential-water-and-sanitation-services/this-weeks-dam-levels/"
 
     # =============== // DIRECTORIES AND PATHS // ===============
 

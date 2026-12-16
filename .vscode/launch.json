@@ -2,13 +2,22 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Python Debugger: Current File with Arguments",
+      "name": "Scrape DWS",
       "type": "debugpy",
       "request": "launch",
       "cwd": "${workspaceFolder}/src/scraper",
       "program": "__main__.py",
       "console": "integratedTerminal",
-      "args": ["scrape"]
+      "args": ["scrape-dws"]
+    },
+    {
+      "name": "Scrape CPT",
+      "type": "debugpy",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/src/scraper",
+      "program": "__main__.py",
+      "console": "integratedTerminal",
+      "args": ["scrape-cpt"]
     },
     {
       "name": "Python: Debug Tests",

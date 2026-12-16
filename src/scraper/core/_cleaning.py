@@ -8,19 +8,22 @@ NUMBER_PATTERN = re.compile(
 )
 
 
-def number_from_row(row: dict[str, str], key: str) -> tuple[float | None, bool]:
+def string_to_number(number: str) -> tuple[float | None, bool]:
     value = None
 
-    if not (_value := row.get(key)):
-        return None, False
-
-    if not (match := NUMBER_PATTERN.match(_value.strip())):
+    if not (match := NUMBER_PATTERN.match(number.strip())):
         return None, False
 
     with suppress(Exception):
         value = float(re.sub(r"\s+", "", match["number"]))
 
     return value, bool(match["stale"])
+
+
+def number_from_row(row: dict[str, str], key: str) -> tuple[float | None, bool]:
+    if not (_value := row.get(key)):
+        return None, False
+    return string_to_number(_value)
 
 
 def table_to_dicts(table) -> list[dict]:

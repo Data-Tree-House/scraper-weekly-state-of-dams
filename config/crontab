@@ -1,1 +1,2 @@
-0 */1 * * * cd /app && scraper -v scrape
+0 */1 * * * cd /app && scraper -v scrape-dws
+0 */1 * * * cd /app && scraper -v scrape-cpt

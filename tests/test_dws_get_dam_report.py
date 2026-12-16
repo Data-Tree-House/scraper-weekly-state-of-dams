@@ -6,7 +6,7 @@ import requests
 from bs4 import BeautifulSoup
 from dirty_equals import IsDate, IsPositive, IsStr
 
-from scraper.core._scraper import _report_date, _report_row, dam_reports, number_from_row
+from scraper.core._dws_scraper import _report_date, _report_row, dam_reports, number_from_row
 from scraper.core.db import m
 
 

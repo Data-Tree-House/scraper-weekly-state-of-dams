@@ -22,7 +22,7 @@ REPORT_DATE_PATTERN = re.compile(
 
 def _url_from_province(province: m.Province) -> str:
     region_code = m.region_mapping[province]
-    return f"{c.web_url}?region={region_code}"
+    return f"{c.dws_web_url}?region={region_code}"
 
 
 def _get_soup(
@@ -119,7 +119,7 @@ def dam_reports(
         )
 
 
-def scrape_dam_data():
+def scrape_dws_dam_data():
     engine = get_engine()
 
     for province in m.region_mapping:
