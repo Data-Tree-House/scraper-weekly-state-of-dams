@@ -48,14 +48,18 @@ def main(
 
 @app.command("scrape-dws")
 def scrape_dws(ctx: typer.Context):
-    logger.info("Starting scrape of dam data")
-    scrape_dws_dam_data()
+    with logger.contextualize(scraper_type="dws"):
+        logger.info("Starting scrape of dam data")
+        scrape_dws_dam_data()
+        logger.info("Scraper finished")
 
 
 @app.command("scrape-cpt")
 def scrape_cpt(ctx: typer.Context):
-    logger.info("Starting scrape of dam data")
-    scrape_cpt_dam_data()
+    with logger.contextualize(scraper_type="cpt"):
+        logger.info("Starting scrape of dam data")
+        scrape_cpt_dam_data()
+        logger.info("Scraper finished")
 
 
 @app.command("cpt-big-6-seed")
