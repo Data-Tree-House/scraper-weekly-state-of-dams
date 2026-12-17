@@ -1,2 +1,3 @@
 0 */1 * * * cd /app && scraper -v scrape-dws
 5 */1 * * * cd /app && scraper -v scrape-cpt
+*/5 * * * * cd /app && scraper -v log-test

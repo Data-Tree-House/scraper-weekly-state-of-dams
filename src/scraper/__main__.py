@@ -42,7 +42,7 @@ def main(
     ),
 ):
     logger.remove()
-    logger.add(sys.stderr, level="DEBUG" if verbose else "INFO", serialize=True)
+    logger.add(sys.stderr, level="DEBUG" if verbose else "INFO", serialize=c.enable_structured_logs)
     ctx.obj = AppContext(verbose=verbose)
 
 
@@ -62,6 +62,26 @@ def scrape_cpt(ctx: typer.Context):
 def cpt_big_6_seed(ctx: typer.Context):
     logger.info("Starting big 6 seeding from 2000 data")
     seed_big_6()
+
+
+@app.command("log-test")
+def log_test():
+    logger.debug("This is a debug log")
+    logger.info("This is an info log test", extra={"some": "extra"})
+    logger.success("This is a success log")
+    logger.warning("This is a warning log")
+    logger.error("This is an error log")
+
+    with logger.contextualize(some="context"):
+        logger.info("Some context log")
+
+    logger.bind(foo="bar")
+    logger.info("All logs will have this bind")
+
+    try:
+        0 / 0
+    except Exception:
+        logger.exception("This is an exception log", extra={"something": "went wrong"})
 
 
 def run():

@@ -28,6 +28,7 @@ class Constants(BaseSettings):
     name: str = Field(default_factory=lambda: get_project_attr("name"))
     description: str = Field(default_factory=lambda: get_project_attr("description"))
     version: str = Field(default_factory=lambda: get_project_attr("version"))
+    enable_structured_logs: bool = True
 
     # =============== // Database Configurations // ===============
     # dialect[+driver]://user:password@host/dbname[?key=value..]
